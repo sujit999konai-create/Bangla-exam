@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12345a"><title>বাংলা Exam প্রস্তুতি</title>
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--gold:#ffc857;--bg:#f3f6fb;--ink:#172b46}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;padding:18px max(18px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+main{max-width:1050px;margin:auto;padding:22px 16px}.hero{background:linear-gradient(120deg,#12345a,#1769aa);color:white;padding:34px 25px;border-radius:18px}.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}.hero p{max-width:650px;color:#e4eef9}.btn{border:0;border-radius:9px;background:var(--gold);color:#18324e;padding:11px 17px;font-weight:700;cursor:pointer}
+section{margin:28px 0}.section-title{margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;padding:18px;border-radius:14px;box-shadow:0 3px 14px #142c4810}.card h3{margin:4px 0;color:var(--blue)}.muted{color:#64748b;font-size:14px}
+input{width:100%;padding:12px;border:1px solid #d6deea;border-radius:9px;font:inherit;margin:8px 0 14px}.quiz{background:white;padding:20px;border-radius:14px}.option{display:block;width:100%;text-align:left;margin:9px 0;padding:12px;border:1px solid #d9e3ef;border-radius:9px;background:#f5f8fc;color:var(--ink);cursor:pointer}.option:disabled{cursor:default}.option.correct{border-color:#16834a;background:#e8f7ee}.option.wrong{border-color:#c43d3d;background:#fff0f0}footer{text-align:center;background:var(--navy);color:#dce8f5;padding:22px;margin-top:35px}
+@media(max-width:600px){header{display:block}nav{margin-top:12px;gap:12px}.hero{padding:26px 19px}}
+</style>
+</head>
+<body>
+<header><div class="brand">📚 বাংলা Exam প্রস্তুতি</div><nav><a href="#home">হোম</a><a href="#subjects">বিষয়</a><a href="#quiz">কুইজ</a><a href="#exams">পরীক্ষা</a></nav></header>
+<main>
+<section class="hero" id="home"><h1>প্রস্তুতি হোক বাংলায়!</h1><p>WBCS, SSC, Railway, PSC ও Police পরীক্ষার প্রস্তুতির জন্য বাংলা ভাষায় অনুশীলন ও শেখার জায়গা।</p><button class="btn" onclick="document.querySelector('#subjects').scrollIntoView({behavior:'smooth'})">পড়াশোনা শুরু করো</button></section>
+<section id="subjects"><h2 class="section-title">📖 পড়াশোনার বিষয়</h2><input id="search" placeholder="বিষয় খুঁজুন..." oninput="filterSubjects()"><div class="grid" id="subjectList">
+<div class="card"><h3>🌍 সাধারণ জ্ঞান</h3><p class="muted">ভারত ও বিশ্বের গুরুত্বপূর্ণ তথ্য।</p></div><div class="card"><h3>🏛️ ইতিহাস</h3><p class="muted">প্রাচীন, মধ্যযুগ ও আধুনিক ইতিহাস।</p></div><div class="card"><h3>🗺️ ভূগোল</h3><p class="muted">ভারত ও বিশ্ব ভূগোল।</p></div><div class="card"><h3>🔬 সাধারণ বিজ্ঞান</h3><p class="muted">পদার্থ, রসায়ন ও জীববিজ্ঞান।</p></div><div class="card"><h3>➗ গণিত</h3><p class="muted">অঙ্ক ও সমস্যা সমাধান।</p></div><div class="card"><h3>🧠 Reasoning</h3><p class="muted">যুক্তি ও বিশ্লেষণ।</p></div></div></section>
+<section id="quiz"><h2>📝 ছোট্ট MCQ অনুশীলন</h2><div class="quiz"><p id="qcount" class="muted"></p><h3 id="question"></h3><div id="options"></div><p id="result" aria-live="polite"></p><button class="btn" id="next" onclick="nextQuestion()">পরবর্তী প্রশ্ন</button></div></section>
+<section id="exams"><h2>🎯 পরীক্ষার বিভাগ</h2><div class="grid"><div class="card"><h3>SSC</h3><p class="muted">CGL, CHSL, MTS</p></div><div class="card"><h3>Railway</h3><p class="muted">RRB NTPC, Group D</p></div><div class="card"><h3>WBCS ও PSC</h3><p class="muted">রাজ্য ও সিভিল সার্ভিস প্রস্তুতি</p></div><div class="card"><h3>Police</h3><p class="muted">পুলিশ নিয়োগ পরীক্ষার অনুশীলন</p></div></div></section>
+</main><footer>বাংলা Exam প্রস্তুতি © 2026 · শেখো, অনুশীলন করো, এগিয়ে চলো।</footer>
+<script>
+const questions=[{q:"ভারতের সংবিধান কবে কার্যকর হয়?",o:["১৫ আগস্ট ১৯৪৭","২৬ জানুয়ারি ১৯৫০","২৬ নভেম্বর ১৯৪৯","২ অক্টোবর ১৯৫০"],a:1},{q:"ভারতের জাতীয় পশু কোনটি?",o:["সিংহ","হাতি","বাঘ","হরিণ"],a:2},{q:"পশ্চিমবঙ্গের রাজধানী কী?",o:["দিল্লি","কলকাতা","মুম্বাই","চেন্নাই"],a:1},{q:"মানবদেহের বৃহত্তম অঙ্গ কোনটি?",o:["হৃদপিণ্ড","যকৃৎ","ত্বক","ফুসফুস"],a:2},{q:"২ + ৫ × ২ = কত?",o:["১৪","১২","১০","৯"],a:0}];
+let current=0,score=0,answered=false;
+function showQuestion(){answered=false;const q=questions[current];document.getElementById('qcount').textContent='প্রশ্ন '+(current+1)+' / '+questions.length;document.getElementById('question').textContent=q.q;document.getElementById('result').textContent='';document.getElementById('next').textContent=current===questions.length-1?'ফলাফল দেখুন':'পরবর্তী প্রশ্ন';const box=document.getElementById('options');box.innerHTML='';q.o.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.className='option';b.onclick=()=>checkAnswer(i);box.appendChild(b)})}
+function checkAnswer(i){if(answered)return;answered=true;const q=questions[current];[...document.querySelectorAll('.option')].forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});if(i===q.a){score++;document.getElementById('result').textContent='সঠিক উত্তর! ✓'}else{document.getElementById('result').textContent='সঠিক উত্তর: '+q.o[q.a]}}
+function nextQuestion(){if(!answered){document.getElementById('result').textContent='আগে একটি উত্তর নির্বাচন করো।';return}if(current<questions.length-1){current++;showQuestion()}else{document.querySelector('.quiz').innerHTML='<h2>অনুশীলন সম্পূর্ণ!</h2><h3>তোমার নম্বর: '+score+'/'+questions.length+'</h3><button class="btn" onclick="current=0;score=0;showQuestion()">আবার অনুশীলন করো</button>'}}
+function filterSubjects(){const s=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#subjectList .card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(s)?'block':'none')}
+showQuestion();
+</script></body></html>
